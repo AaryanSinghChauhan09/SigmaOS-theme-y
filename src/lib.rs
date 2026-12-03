@@ -269,7 +269,7 @@ headerbar {{
         )
     }
 
-    /// Generate a Waybar CSS colour snippet for Omarchy bar integration.
+    /// Generate a Waybar CSS colour snippet for SigmaOS bar integration.
     pub fn to_waybar_colors(&self) -> String {
         let accent = self.variant.accent();
         let bg = self.bg();
