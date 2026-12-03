@@ -1,10 +1,10 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-theme-y — Mint-Y GTK theme engine.
 //!
 //! Generates GTK3 CSS for the Mint-Y color palette family (Aqua, Blue, Green,
 //! Grey, Orange, Pink, Red, Teal) with dark/light mode switching, window
 //! decoration colours, icon theme mapping, and Catppuccin Mocha accent overrides
-//! inspired by Omarchy's Wallust-driven theming pipeline.
+//! SigmaOS-native component's Wallust-driven theming pipeline.
 //!
 //! Principles: deterministic CSS output, fail-fast validation, zero `unsafe`.
 
