@@ -54,9 +54,12 @@ impl Colour {
         if s.len() != 6 {
             return Err(ThemeError::InvalidHex(s.to_string()));
         }
-        let r = u8::from_str_radix(&s[0..2], 16).map_err(|_| ThemeError::InvalidHex(s.to_string()))?;
-        let g = u8::from_str_radix(&s[2..4], 16).map_err(|_| ThemeError::InvalidHex(s.to_string()))?;
-        let b = u8::from_str_radix(&s[4..6], 16).map_err(|_| ThemeError::InvalidHex(s.to_string()))?;
+        let r =
+            u8::from_str_radix(&s[0..2], 16).map_err(|_| ThemeError::InvalidHex(s.to_string()))?;
+        let g =
+            u8::from_str_radix(&s[2..4], 16).map_err(|_| ThemeError::InvalidHex(s.to_string()))?;
+        let b =
+            u8::from_str_radix(&s[4..6], 16).map_err(|_| ThemeError::InvalidHex(s.to_string()))?;
         Ok(Self { r, g, b })
     }
 
@@ -117,33 +120,46 @@ impl MintYVariant {
     /// Accent colour for this variant.
     pub fn accent(&self) -> Colour {
         match self {
-            Self::Aqua   => Colour::new(0x1f, 0x9e, 0xce),
-            Self::Blue   => Colour::new(0x0c, 0x75, 0xde),
-            Self::Green  => Colour::new(0x92, 0xb3, 0x72),
-            Self::Grey   => Colour::new(0x8c, 0x8c, 0x8c),
+            Self::Aqua => Colour::new(0x1f, 0x9e, 0xce),
+            Self::Blue => Colour::new(0x0c, 0x75, 0xde),
+            Self::Green => Colour::new(0x92, 0xb3, 0x72),
+            Self::Grey => Colour::new(0x8c, 0x8c, 0x8c),
             Self::Orange => Colour::new(0xe5, 0x96, 0x40),
-            Self::Pink   => Colour::new(0xe0, 0x6e, 0x9e),
-            Self::Red    => Colour::new(0xc1, 0x48, 0x48),
-            Self::Teal   => Colour::new(0x2b, 0x9e, 0x93),
+            Self::Pink => Colour::new(0xe0, 0x6e, 0x9e),
+            Self::Red => Colour::new(0xc1, 0x48, 0x48),
+            Self::Teal => Colour::new(0x2b, 0x9e, 0x93),
         }
     }
 
     /// Variant name as lowercase string.
     pub fn name(&self) -> &'static str {
         match self {
-            Self::Aqua => "aqua", Self::Blue => "blue", Self::Green => "green",
-            Self::Grey => "grey", Self::Orange => "orange", Self::Pink => "pink",
-            Self::Red => "red", Self::Teal => "teal",
+            Self::Aqua => "aqua",
+            Self::Blue => "blue",
+            Self::Green => "green",
+            Self::Grey => "grey",
+            Self::Orange => "orange",
+            Self::Pink => "pink",
+            Self::Red => "red",
+            Self::Teal => "teal",
         }
     }
 
     /// Suggested icon theme name.
     pub fn icon_theme(&self) -> String {
-        format!("Mint-Y-{}", match self {
-            Self::Aqua => "Aqua", Self::Blue => "Blue", Self::Green => "Green",
-            Self::Grey => "Grey", Self::Orange => "Orange", Self::Pink => "Pink",
-            Self::Red => "Red", Self::Teal => "Teal",
-        })
+        format!(
+            "Mint-Y-{}",
+            match self {
+                Self::Aqua => "Aqua",
+                Self::Blue => "Blue",
+                Self::Green => "Green",
+                Self::Grey => "Grey",
+                Self::Orange => "Orange",
+                Self::Pink => "Pink",
+                Self::Red => "Red",
+                Self::Teal => "Teal",
+            }
+        )
     }
 }
 
@@ -163,7 +179,11 @@ pub struct ThemeConfig {
 }
 
 impl ThemeConfig {
-    pub fn new(name: impl Into<String>, variant: MintYVariant, mode: Mode) -> Result<Self, ThemeError> {
+    pub fn new(
+        name: impl Into<String>,
+        variant: MintYVariant,
+        mode: Mode,
+    ) -> Result<Self, ThemeError> {
         let name = name.into();
         if name.trim().is_empty() {
             return Err(ThemeError::EmptyName);
@@ -190,8 +210,8 @@ impl ThemeConfig {
     /// Background colour based on mode.
     pub fn bg(&self) -> Colour {
         match self.mode {
-            Mode::Dark => Colour::new(0x1e, 0x1e, 0x2e),   // Catppuccin Mocha base
-            Mode::Light => Colour::new(0xef, 0xf1, 0xf5),  // Catppuccin Latte base
+            Mode::Dark => Colour::new(0x1e, 0x1e, 0x2e), // Catppuccin Mocha base
+            Mode::Light => Colour::new(0xef, 0xf1, 0xf5), // Catppuccin Latte base
         }
     }
 
@@ -253,7 +273,10 @@ headerbar {{
 }}
 "#,
             variant = self.variant.name(),
-            mode = match self.mode { Mode::Dark => "Dark", Mode::Light => "Light" },
+            mode = match self.mode {
+                Mode::Dark => "Dark",
+                Mode::Light => "Light",
+            },
             bg = bg.to_hex(),
             fg = fg.to_hex(),
             accent = accent.to_hex(),
@@ -276,7 +299,9 @@ headerbar {{
         let fg = self.fg();
         format!(
             "@define-color bar-bg {};\n@define-color bar-fg {};\n@define-color bar-accent {};\n",
-            bg.to_hex(), fg.to_hex(), accent.to_hex()
+            bg.to_hex(),
+            fg.to_hex(),
+            accent.to_hex()
         )
     }
 }
