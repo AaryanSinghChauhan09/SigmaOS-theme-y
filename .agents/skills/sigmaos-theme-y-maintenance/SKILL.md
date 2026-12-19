@@ -1,6 +1,6 @@
 ---
 name: sigmaos-theme-y-maintenance
-description: Maintain SigmaOS-theme-y (system): Mint-Y GTK theme
+description: "Maintain SigmaOS-theme-y (system): Mint-Y GTK theme"
 ---
 
 # SigmaOS-theme-y Maintenance & Parity Skill
