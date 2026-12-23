@@ -3,7 +3,7 @@
 - **Description:** Mint-Y GTK theme
 - **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~548 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-theme-y`
 
 ## CLI
