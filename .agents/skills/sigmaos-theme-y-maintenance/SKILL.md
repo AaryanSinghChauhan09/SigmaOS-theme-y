@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-theme-y` code, tests, manifests, or d
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 5 |
-| **Provides** | None declared |
+| **Provides** | "sigmaos-theme-y" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
